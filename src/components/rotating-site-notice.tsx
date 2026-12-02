@@ -11,7 +11,7 @@ const notices = [
   {
     title: "Sábados fechados!",
     description:
-      "Aderindo a nova escala 5x2 não estamos mais trabalhando aos sábados",
+      "Aderindo a nova escala 5x2 \nnão estamos mais \ntrabalhando aos sábados",
   },
 ];
 
@@ -38,7 +38,7 @@ export function RotatingSiteNotice() {
       }`}
     >
       <svg
-        className={`pointer-events-none order-last h-14 w-14 shrink-0 opacity-20 sm:h-20 sm:w-20 ${
+        className={`pointer-events-none absolute -right-4 top-1/2 h-48 w-48 -translate-y-1/2 opacity-20 sm:h-56 sm:w-56 ${
           isHolidayNotice ? "text-amber-100" : "text-cyan-100"
         }`}
         viewBox="0 0 100 100"
@@ -46,24 +46,26 @@ export function RotatingSiteNotice() {
         stroke="currentColor"
         strokeLinecap="round"
         strokeLinejoin="round"
-        strokeWidth="1.5"
+        strokeWidth="1.2"
         aria-hidden="true"
       >
         {isHolidayNotice ? (
           <>
-            <rect x="22" y="34" width="56" height="48" rx="8" />
-            <path d="M37 34v-8a7 7 0 017-7h12a7 7 0 017 7v8M22 51h56M36 50v9m28-9v9M34 82v5m32-5v5" />
+            <rect x="18" y="32" width="64" height="50" rx="8" />
+            <path d="M36 32v-7a8 8 0 018-8h12a8 8 0 018 8v7M18 48h64M34 32v50M66 32v50M18 56c10 5 21 7 32 7s22-2 32-7M30 82v5m40-5v5" />
+            <path d="M45 59h10v7H45z" fill="currentColor" fillOpacity=".25" />
           </>
         ) : (
           <>
-            <rect x="19" y="25" width="62" height="59" rx="7" />
-            <path d="M34 18v14M66 18v14M19 42h62M31 54h.01M48 54h.01M65 54h.01M31 68h.01M48 68h.01" />
-            <circle cx="66" cy="69" r="9" />
-            <path d="m62 65 8 8m0-8-8 8" />
+            <rect x="16" y="23" width="68" height="62" rx="8" />
+            <path d="M32 16v14M68 16v14M16 40h68" />
+            <path d="M29 52h5m12 0h5m12 0h5M29 64h5m12 0h5M29 76h5m12 0h5" />
+            <circle cx="68" cy="69" r="12" fill="currentColor" fillOpacity=".12" />
+            <path d="m63 64 10 10m0-10-10 10" />
           </>
         )}
       </svg>
-      <div className="min-w-0 flex-1">
+      <div className="relative z-10 min-w-0 flex-1">
         <p
           className={`text-xs font-semibold uppercase tracking-[0.12em] ${
             isHolidayNotice ? "text-amber-200" : "text-cyan-200"
