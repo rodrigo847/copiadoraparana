@@ -31,7 +31,7 @@ export function RotatingSiteNotice() {
   return (
     <aside
       aria-label={`Aviso: ${notice.title}`}
-      className={`relative mt-8 flex shrink-0 items-center gap-3 overflow-hidden rounded-2xl border px-4 py-4 transition-colors duration-500 sm:gap-4 ${
+      className={`relative mt-8 flex shrink-0 items-center gap-3 overflow-hidden rounded-2xl border px-4 py-4 transition-colors duration-500 sm:gap-4 lg:mt-2 lg:py-2 ${
         isHolidayNotice
           ? "border-amber-200/35 bg-[linear-gradient(110deg,rgba(251,191,36,0.12),rgba(255,255,255,0.025))]"
           : "border-cyan-200/35 bg-[linear-gradient(110deg,rgba(34,211,238,0.14),rgba(255,255,255,0.025))]"
@@ -87,7 +87,7 @@ export function RotatingSiteNotice() {
                 <h3 className="mt-1 whitespace-pre-line font-heading text-base font-bold text-white">
                   {item.title}
                 </h3>
-                <p className="mt-3 whitespace-pre-line text-sm leading-6 text-[#e7f0fb]">
+                <p className="mt-3 whitespace-pre-line text-sm leading-6 text-[#e7f0fb] lg:mt-2 lg:leading-5">
                   {item.description}
                 </p>
               </div>

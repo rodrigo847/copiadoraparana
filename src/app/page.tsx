@@ -175,8 +175,8 @@ export default function HomePage() {
       <SiteHeader />
 
       <main className="flex flex-1 flex-col">
-        <section id="inicio" className="mx-auto w-full max-w-7xl scroll-mt-28 px-3 pt-2 pb-7 sm:px-6 sm:pt-4 sm:pb-9 lg:max-w-[93vw] lg:px-10 lg:pt-6 lg:pb-16">
-          <div className="hero-panel relative isolate overflow-hidden rounded-2xl px-4 py-4 text-white sm:rounded-2xl sm:px-8 sm:py-8 lg:min-h-160 lg:px-12 lg:py-10">
+        <section id="inicio" className="mx-auto w-full max-w-7xl scroll-mt-28 px-3 pt-2 pb-7 sm:px-6 sm:pt-4 sm:pb-9 lg:flex lg:min-h-[calc(100svh-4.3125rem)] lg:max-w-[93vw] lg:px-4 lg:py-4 xl:px-10">
+          <div className="hero-panel relative isolate overflow-hidden rounded-2xl px-4 py-4 text-white sm:rounded-2xl sm:px-8 sm:py-8 lg:flex-1 lg:px-6 lg:py-3 xl:px-12">
             <Image
               src="/img/banner1.jpg"
               alt=""
@@ -188,22 +188,22 @@ export default function HomePage() {
             />
             <div className="absolute inset-0 bg-[linear-gradient(105deg,rgba(10,28,49,0.72)_10%,rgba(12,37,62,0.64)_55%,rgba(14,48,78,0.56)_100%)]" />
 
-            <div className="relative z-10 grid gap-6 sm:gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-stretch">
-              <div>
+            <div className="relative z-10 grid gap-6 sm:gap-10 lg:h-full lg:grid-cols-2 lg:items-stretch lg:gap-6 xl:grid-cols-[1.15fr_0.85fr] xl:gap-10">
+              <div className="lg:[&_.service-cube-intro]:mb-0">
                 <ServiceCube />
-                <h1 className="my-10 max-w-xl font-heading text-xl font-bold leading-[1.06] tracking-[-0.01em] text-balance sm:mb-5 sm:text-4xl lg:text-5xl">
+                <h1 className="my-10 max-w-xl font-heading text-xl font-bold leading-[1.06] tracking-[-0.01em] text-balance sm:mb-5 sm:text-4xl lg:my-5 2xl:text-5xl">
                   Copiadora, Comunicação Visual e <span className="inline whitespace-nowrap text-blue-300 italic">gráfica rápida</span> em Curitiba
                 </h1>
 
-                <p className="my-6 max-w-xl text-base leading-7 text-[#c5dcfb] sm:mt-6 sm:text-xl sm:leading-8">
+                <p className="my-6 max-w-xl text-base leading-7 text-[#c5dcfb] sm:mt-6 sm:text-xl sm:leading-8 lg:my-4 lg:text-lg lg:leading-7">
                   Impressão digital, adesivos, banners, encadernações, plastificações, kit eventos, impressão UV em materiais rígidos como PVC, PS e Acrílico e plotagens até A0 com agilidade e qualidade.
                 </p>
-                <p className="my-6 max-w-l text-base leading-7 text-[#c5dcfb] sm:mt-6 sm:text-l sm:leading-8">
+                <p className="my-6 max-w-l text-base leading-7 text-[#c5dcfb] sm:mt-6 sm:text-l sm:leading-8 lg:my-4 lg:leading-7">
                   Contamos também com DTF para Brindes e Personalização de Produtos.
                 </p>
 
 
-                <div className="mt-7 flex w-full max-w-full flex-col gap-4 sm:mt-8 sm:w-fit">
+                <div className="mt-7 flex w-full max-w-full flex-col gap-4 sm:mt-8 sm:w-fit lg:mt-4 lg:gap-3">
                   <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                     <Link
                       href="/orcafacil"
@@ -253,18 +253,18 @@ export default function HomePage() {
                 </div>
               </div>
 
-              <div className="relative h-full self-stretch overflow-hidden rounded-2xl border border-white/12 bg-white/3 p-5 sm:rounded-2xl sm:p-9 lg:p-10 backdrop-blur-2xl shadow-[0_20px_60px_rgba(2,10,22,0.25)]">
+              <div className="relative h-full self-stretch overflow-hidden rounded-2xl border border-white/12 bg-white/3 p-5 sm:rounded-2xl sm:p-9 lg:p-4 backdrop-blur-2xl shadow-[0_20px_60px_rgba(2,10,22,0.25)]">
                 <div className="absolute inset-0 rounded-2xl bg-[linear-gradient(145deg,rgba(255,255,255,0.04),rgba(255,255,255,0.005))]" />
                 <div className="relative z-10 flex h-full flex-col justify-center">
                   <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#d8e8ff]">Fale Conosco</p>
                   <h2 className="mt-3 font-heading text-xl font-bold tracking-tight text-white sm:text-2xl">Atendimento rápido e direto</h2>
 
-                  <div className="mt-5 space-y-3">
+                  <div className="mt-5 space-y-3 lg:mt-3 lg:space-y-2 lg:[&>button]:py-2">
                     <CopyWhatsappCard whatsappDisplay={site.whatsappDisplay} />
 
                     <a
                       href={site.phoneHref}
-                      className="flex items-center gap-3 rounded-2xl border border-white/12 bg-white/8 px-3 py-3 transition hover:border-[#78a9e2] hover:bg-white/12"
+                      className="flex items-center gap-3 rounded-2xl border border-white/12 bg-white/8 px-3 py-3 transition hover:border-[#78a9e2] hover:bg-white/12 lg:py-2"
                     >
                       <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/12 text-[#cce1ff]">
                         <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
@@ -276,7 +276,7 @@ export default function HomePage() {
                     </a>
                   </div>
 
-                  <div className="mt-5 rounded-2xl border border-white/12 bg-white/7 px-5 py-4">
+                  <div className="mt-5 rounded-2xl border border-white/12 bg-white/7 px-5 py-4 lg:mt-3 lg:py-3">
                     <p className="text-xs uppercase tracking-[0.12em] text-[#b6d0ef]">Atendimento presencial</p>
                     <p className="mt-1 text-sm leading-6 text-[#e7f0fb]">
                       Rua Teixeira Coelho, 61, Batel, <span className="whitespace-nowrap">Curitiba - PR</span>
