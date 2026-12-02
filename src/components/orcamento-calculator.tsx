@@ -12,16 +12,15 @@ import {
   PRINTING_TYPES,
   RIGID_MATERIALS,
   VERSO_TYPES,
-  getEffectiveAreaM2,
-  getManuseioPricePerUnit,
-  getMinimumPurchaseForItem,
-  getPrintingPricePerM2,
-  getSmallPiecePriceMultiplier,
-  getUnitPriceWithSmallPieceMinimum,
   isBannerMaterial,
   isValidBannerSize,
   type Unit,
 } from "@/lib/orcamento-pricing";
+import {
+  calculateCalculatorItem,
+  isOptionalFinishingAvailable,
+  SPECIAL_PRODUCTS,
+} from "@/lib/orcamento-calculation";
 
 type BudgetItem = {
   id: number;
@@ -39,14 +38,6 @@ type BudgetItem = {
   finishing: string;
   optionalFinishing: string;
   verso: string;
-};
-
-const SPECIAL_PRODUCTS: Record<string, { name: string; unitPrice: number }> = {
-  dtf_a4: { name: "DTF A4", unitPrice: 25 },
-  dtf_a3: { name: "DTF A3", unitPrice: 40 },
-  roll_up_80x200: { name: "Roll-up 80x200cm", unitPrice: 350 },
-  placa_pix_10x15: { name: "Placa Pix 10x15cm*", unitPrice: 25 },
-  placa_pix_15x20: { name: "Placa Pix 15x20cm*", unitPrice: 35 },
 };
 
 const PIX_PLATE_BASE_NOTE = "* Base de 5cm";
@@ -102,12 +93,6 @@ const FINISHING_ICONS: Record<string, string> = {
   corte_dobra: "📐",
 };
 
-function toAreaM2(height: number, width: number, unit: Unit): number {
-  if (unit === "m2") return height * width;
-  const multiplier = unit === "mm" ? 0.001 : 0.01;
-  return height * multiplier * (width * multiplier);
-}
-
 function toCm(value: number, unit: Unit): number {
   if (unit === "mm") return value / 10;
   if (unit === "cm") return value;
@@ -151,15 +136,11 @@ export function OrcamentoCalculator({ whatsappHref }: OrcamentoCalculatorProps) 
     [items]
   );
 
-  const isPsRigidMaterial =
-    rigidMaterial === "ps_1mm" || rigidMaterial === "ps_2mm" || rigidMaterial === "ps_3mm";
-  const canUseOptionalFinishing =
-    material === PREMIUM_COLOR_MATERIAL ||
-    material === "vinil_branco_brilho" ||
-    material === "vinil_branco_fosco" ||
-    material === "vinil_transparente_brilho" ||
-    isPsRigidMaterial ||
-    printingType === "uv";
+  const canUseOptionalFinishing = isOptionalFinishingAvailable(
+    material,
+    rigidMaterial,
+    printingType,
+  );
   const hasSpecialProduct = specialProduct !== "";
 
   const minimumPerServiceHint = useMemo(() => {
@@ -172,43 +153,30 @@ export function OrcamentoCalculator({ whatsappHref }: OrcamentoCalculatorProps) 
     if (!Number.isFinite(h) || !Number.isFinite(w) || h <= 0 || w <= 0) return null;
     if (material === "sem_material" && rigidMaterial === "sem_rigido") return null;
 
-    const hCm = toCm(h, unit);
-    const wCm = toCm(w, unit);
-    const areaM2 = getEffectiveAreaM2(h, w, unit, material, finishing);
-    const materialPrice = MATERIALS[material]?.pricePerM2 ?? 0;
-    const printingPrice = getPrintingPricePerM2(printingType, toAreaM2(h, w, unit));
-    const rigidPrice = RIGID_MATERIALS[rigidMaterial]?.pricePerM2 || 0;
-    const finishingPrice = FINISHING_TYPES[finishing]?.pricePerM2 || 0;
-    const optionalFinishingPrice = canUseOptionalFinishing && optionalFinishing !== "fita_dupla_face" && optionalFinishing !== "manuseio"
-      ? OPTIONAL_FINISHING_TYPES[optionalFinishing]?.pricePerM2 || 0
-      : 0;
-    const doubleSidedTapePrice = optionalFinishing === "fita_dupla_face"
-      ? (hCm / 100) * 2 * OPTIONAL_FINISHING_TYPES.fita_dupla_face.pricePerM2
-      : 0;
-    const manuseioPrice = getManuseioPricePerUnit(optionalFinishing, hCm, wCm);
-    const smallPieceMultiplier = getSmallPiecePriceMultiplier(material, printingType, toAreaM2(h, w, unit), areaM2);
-    const versoPrice = (VERSO_TYPES[verso]?.pricePerM2 || 0) * areaM2;
+    const calculation = calculateCalculatorItem({
+      quantity: qty,
+      height: h,
+      width: w,
+      unit,
+      material,
+      printingType,
+      rigidMaterial,
+      finishing,
+      optionalFinishing,
+      verso,
+    });
+    if (!calculation.ok || calculation.baseUnitPrice <= 0) return null;
 
-    const calculatedUnitPrice =
-      areaM2 * (materialPrice + printingPrice + rigidPrice + finishingPrice + optionalFinishingPrice) * smallPieceMultiplier +
-      doubleSidedTapePrice +
-      manuseioPrice +
-      versoPrice;
-
-    const unitPrice = getUnitPriceWithSmallPieceMinimum(calculatedUnitPrice, hCm, wCm);
-
-    if (unitPrice <= 0) return null;
-
-    const itemMinimumPurchase = getMinimumPurchaseForItem(material, printingType, hCm, wCm);
-    const currentTotal = unitPrice * qty;
+    const { baseUnitPrice, itemMinimumPurchase } = calculation;
+    const currentTotal = baseUnitPrice * qty;
     if (currentTotal >= itemMinimumPurchase) return null;
 
-    const suggestedQty = Math.max(qty, Math.ceil(itemMinimumPurchase / unitPrice));
+    const suggestedQty = Math.max(qty, Math.ceil(itemMinimumPurchase / baseUnitPrice));
 
     return {
       currentTotal,
       suggestedQty,
-      suggestedTotal: unitPrice * suggestedQty,
+      suggestedTotal: baseUnitPrice * suggestedQty,
       minimumPurchase: itemMinimumPurchase,
     };
   }, [
@@ -222,7 +190,6 @@ export function OrcamentoCalculator({ whatsappHref }: OrcamentoCalculatorProps) 
     finishing,
     optionalFinishing,
     verso,
-    canUseOptionalFinishing,
   ]);
 
   const hasStandardItems = items.some((item) => !item.specialProduct);
@@ -370,22 +337,15 @@ export function OrcamentoCalculator({ whatsappHref }: OrcamentoCalculatorProps) 
         return;
       }
 
+      const calculation = calculateCalculatorItem({ specialProduct, quantity: qty });
+      if (!calculation.ok) {
+        setErrorMessage(calculation.error);
+        return;
+      }
+
       const item: BudgetItem = {
         id: editingItemId ?? Date.now(),
-        specialProduct,
-        height: 0,
-        width: 0,
-        unit: "cm",
-        material: "sem_material",
-        printingType: "sem_impressao",
-        rigidMaterial: "sem_rigido",
-        quantity: qty,
-        areaM2: 0,
-        unitPrice: product.unitPrice,
-        totalPrice: product.unitPrice * qty,
-        finishing: "sem_acabamento",
-        optionalFinishing: "sem_opcional",
-        verso: "sem_verso",
+        ...calculation.item,
       };
 
       if (editingItemId !== null) {
@@ -463,52 +423,26 @@ export function OrcamentoCalculator({ whatsappHref }: OrcamentoCalculatorProps) 
       return;
     }
 
-    const areaM2 = getEffectiveAreaM2(h, w, unit, material, finishing);
-    const materialPrice = MATERIALS[material]?.pricePerM2 ?? 0;
-    // Acréscimo de acabamento para vinil fosco e brilho
-
-    const printingPrice = getPrintingPricePerM2(printingType, toAreaM2(h, w, unit));
-    const rigidPrice = RIGID_MATERIALS[rigidMaterial]?.pricePerM2 || 0;
-    const finishingPrice = FINISHING_TYPES[finishing]?.pricePerM2 || 0;
-    const optionalFinishingPrice = canUseOptionalFinishing && optionalFinishing !== "fita_dupla_face"
-      && optionalFinishing !== "manuseio"
-      ? OPTIONAL_FINISHING_TYPES[optionalFinishing]?.pricePerM2 || 0
-      : 0;
-    const doubleSidedTapePrice = optionalFinishing === "fita_dupla_face"
-      ? (hCm / 100) * 2 * OPTIONAL_FINISHING_TYPES.fita_dupla_face.pricePerM2
-      : 0;
-    const smallPieceMultiplier = getSmallPiecePriceMultiplier(material, printingType, toAreaM2(h, w, unit), areaM2);
-    const manuseioPrice = getManuseioPricePerUnit(optionalFinishing, hCm, wCm);
-    const versoPrice = (VERSO_TYPES[verso]?.pricePerM2 || 0) * areaM2;
-
-    const calculatedUnitPrice =
-      areaM2 * (materialPrice + printingPrice + rigidPrice + finishingPrice + optionalFinishingPrice) * smallPieceMultiplier +
-      doubleSidedTapePrice +
-      manuseioPrice +
-      versoPrice;
-    const unitPrice = getUnitPriceWithSmallPieceMinimum(calculatedUnitPrice, hCm, wCm);
-
-    const itemMinimumPurchase = getMinimumPurchaseForItem(material, printingType, hCm, wCm);
-    const rawTotalPrice = unitPrice * qty;
-    const totalPrice = Math.max(rawTotalPrice, itemMinimumPurchase);
-    const finalUnitPrice = totalPrice / qty;
-
-    const item: BudgetItem = {
-      id: editingItemId ?? Date.now(),
-      specialProduct: "",
+    const calculation = calculateCalculatorItem({
+      quantity: qty,
       height: h,
       width: w,
       unit,
       material,
       printingType,
       rigidMaterial,
-      quantity: qty,
-      areaM2,
-      unitPrice: finalUnitPrice,
-      totalPrice,
       finishing,
-      optionalFinishing: canUseOptionalFinishing ? optionalFinishing : "sem_opcional",
+      optionalFinishing,
       verso,
+    });
+    if (!calculation.ok) {
+      setErrorMessage(calculation.error);
+      return;
+    }
+
+    const item: BudgetItem = {
+      id: editingItemId ?? Date.now(),
+      ...calculation.item,
     };
 
     if (editingItemId !== null) {

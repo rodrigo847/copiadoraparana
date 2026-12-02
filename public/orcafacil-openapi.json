@@ -1,0 +1,456 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "API de Orçamentos OrçaFácil",
+    "version": "1.0.0",
+    "description": "Calcula orçamentos com as mesmas validações, preços e regras da calculadora OrçaFácil. Consulte o catálogo atualizado antes de montar os códigos dos materiais e acabamentos."
+  },
+  "servers": [
+    {
+      "url": "https://copiadoraparana.com.br"
+    }
+  ],
+  "paths": {
+    "/api/orcafacil/catalog": {
+      "get": {
+        "operationId": "getOrcaFacilCatalog",
+        "summary": "Consultar materiais, opções e preços atuais",
+        "description": "Retorna os códigos, nomes, tarifas e unidades atualmente usados pela calculadora OrçaFácil.",
+        "responses": {
+          "200": {
+            "description": "Catálogo atual do OrçaFácil.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Catalog"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/orcafacil/quote": {
+      "post": {
+        "operationId": "quoteOrcaFacil",
+        "summary": "Calcular um orçamento do OrçaFácil",
+        "description": "Converta o pedido do cliente em um ou mais itens estruturados usando os códigos de GET /api/orcafacil/catalog. Se faltar uma escolha ou medida, pergunte ao cliente; não invente opções nem calcule os preços por conta própria.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/QuoteRequest"
+              },
+              "examples": {
+                "vinylSticker": {
+                  "summary": "Adesivos com meio corte",
+                  "value": {
+                    "items": [
+                      {
+                        "quantity": 100,
+                        "height": 3,
+                        "width": 3,
+                        "unit": "cm",
+                        "material": "vinil_branco_fosco",
+                        "printingType": "eco_solvente",
+                        "rigidMaterial": "sem_rigido",
+                        "finishing": "meio_corte",
+                        "optionalFinishing": "sem_opcional",
+                        "verso": "sem_verso"
+                      }
+                    ]
+                  }
+                },
+                "specialProduct": {
+                  "summary": "Produto com preço fixo",
+                  "value": {
+                    "items": [
+                      {
+                        "quantity": 3,
+                        "specialProduct": "dtf_a4"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Orçamento calculado com as regras e preços atuais da calculadora.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QuoteSuccess"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Corpo inválido ou campos obrigatórios ausentes.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "A lista excedeu o limite de 50 itens.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Um item viola as regras atuais da calculadora.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "QuoteRequest": {
+        "type": "object",
+        "required": ["items"],
+        "properties": {
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 50,
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/StandardItem"
+                },
+                {
+                  "$ref": "#/components/schemas/SpecialProductItem"
+                }
+              ]
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "StandardItem": {
+        "type": "object",
+        "required": [
+          "quantity",
+          "height",
+          "width",
+          "unit",
+          "material",
+          "printingType",
+          "rigidMaterial",
+          "finishing",
+          "optionalFinishing",
+          "verso"
+        ],
+        "properties": {
+          "quantity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100000
+          },
+          "height": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "width": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "unit": {
+            "type": "string",
+            "enum": ["cm", "m2"]
+          },
+          "material": {
+            "type": "string",
+            "enum": [
+              "sem_material",
+              "vinil_branco_fosco",
+              "vinil_branco_brilho",
+              "vinil_premium_color",
+              "vinil_transparente_brilho",
+              "adesivo_perfurado",
+              "papel_couche_fosco_150g",
+              "banner_brilho",
+              "banner_fosco"
+            ],
+            "description": "Use sem_material quando o item for exclusivamente de material rígido."
+          },
+          "printingType": {
+            "type": "string",
+            "enum": ["sem_impressao", "eco_solvente", "uv"]
+          },
+          "rigidMaterial": {
+            "type": "string",
+            "enum": [
+              "sem_rigido",
+              "forn_cliente",
+              "ps_1mm",
+              "ps_2mm",
+              "ps_3mm",
+              "acrilico_2mm",
+              "acrilico_branco_preto_2mm",
+              "acrilico_3mm",
+              "acrilico_3mm_branco_preto",
+              "c2s_triplex"
+            ],
+            "description": "Use sem_rigido quando o item for de adesivo, banner ou papel."
+          },
+          "finishing": {
+            "type": "string",
+            "enum": [
+              "sem_acabamento",
+              "com_ilhos",
+              "com_madeira",
+              "aplicacao_cavalete",
+              "meio_corte",
+              "corte_total",
+              "corte_laser",
+              "corte_dobra"
+            ]
+          },
+          "optionalFinishing": {
+            "type": "string",
+            "enum": [
+              "sem_opcional",
+              "calco_branco",
+              "mascara",
+              "mascara_papel",
+              "laminacao_frio",
+              "fita_dupla_face",
+              "manuseio"
+            ],
+            "description": "Confirme disponibilidade e unidade no catálogo atualizado."
+          },
+          "verso": {
+            "type": "string",
+            "enum": ["sem_verso", "com_verso"]
+          }
+        },
+        "additionalProperties": false
+      },
+      "SpecialProductItem": {
+        "type": "object",
+        "required": ["quantity", "specialProduct"],
+        "properties": {
+          "quantity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100000
+          },
+          "specialProduct": {
+            "type": "string",
+            "enum": [
+              "dtf_a4",
+              "dtf_a3",
+              "roll_up_80x200",
+              "placa_pix_10x15",
+              "placa_pix_15x20"
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "QuoteSuccess": {
+        "type": "object",
+        "required": [
+          "ok",
+          "currency",
+          "items",
+          "subtotal",
+          "total",
+          "orderMinimumApplied",
+          "disclaimer"
+        ],
+        "properties": {
+          "ok": {
+            "const": true
+          },
+          "currency": {
+            "const": "BRL"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/QuoteItem"
+            }
+          },
+          "subtotal": {
+            "type": "number"
+          },
+          "total": {
+            "type": "number"
+          },
+          "orderMinimumApplied": {
+            "type": "boolean"
+          },
+          "disclaimer": {
+            "type": "string"
+          }
+        }
+      },
+      "QuoteItem": {
+        "type": "object",
+        "required": [
+          "specification",
+          "quantity",
+          "unitPrice",
+          "total",
+          "minimumPurchase",
+          "minimumApplied"
+        ],
+        "properties": {
+          "specification": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "integer"
+          },
+          "unitPrice": {
+            "type": "number"
+          },
+          "total": {
+            "type": "number"
+          },
+          "minimumPurchase": {
+            "type": "number",
+            "description": "Valor mínimo aplicado ao item quando aplicável; zero para preço fixo."
+          },
+          "minimumApplied": {
+            "type": "boolean"
+          }
+        }
+      },
+      "ApiError": {
+        "type": "object",
+        "required": ["ok", "error"],
+        "properties": {
+          "ok": {
+            "const": false
+          },
+          "error": {
+            "type": "string"
+          },
+          "itemIndex": {
+            "type": "integer"
+          }
+        }
+      },
+      "Catalog": {
+        "type": "object",
+        "required": [
+          "currency",
+          "units",
+          "quantityLimit",
+          "maxSideCm",
+          "minimumPurchases",
+          "materials",
+          "rigidMaterials",
+          "printingTypes",
+          "finishingTypes",
+          "optionalFinishingTypes",
+          "versoTypes",
+          "specialProducts"
+        ],
+        "properties": {
+          "currency": {
+            "const": "BRL"
+          },
+          "units": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "quantityLimit": {
+            "type": "integer"
+          },
+          "maxSideCm": {
+            "type": "number",
+            "description": "Lado máximo aceito para dimensões de itens padrão."
+          },
+          "minimumPurchases": {
+            "type": "object"
+          },
+          "materials": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CatalogEntry"
+            }
+          },
+          "rigidMaterials": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CatalogEntry"
+            }
+          },
+          "printingTypes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CatalogEntry"
+            }
+          },
+          "finishingTypes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CatalogEntry"
+            }
+          },
+          "optionalFinishingTypes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CatalogEntry"
+            }
+          },
+          "versoTypes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CatalogEntry"
+            }
+          },
+          "specialProducts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CatalogEntry"
+            }
+          }
+        }
+      },
+      "CatalogEntry": {
+        "type": "object",
+        "required": ["id", "name", "rate", "unit"],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "rate": {
+            "type": "number"
+          },
+          "unit": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

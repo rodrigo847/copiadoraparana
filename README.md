@@ -57,6 +57,59 @@ tecla Escape. Para desativá-lo, altere `siteNoticeEnabled` para `false` em
 npm run build
 ```
 
+## Integração futura com assistentes de IA (Orça Fácil)
+
+O projeto já oferece uma API para que um assistente conectado consulte o catálogo
+atual e calcule orçamentos com as mesmas regras da calculadora:
+
+- `GET /api/orcafacil/catalog`: materiais, acabamentos, produtos especiais,
+  tarifas e unidades vigentes.
+- `POST /api/orcafacil/quote`: recebe um ou mais itens estruturados e retorna
+  valores por item, subtotal e total.
+- Contrato OpenAPI: [public/orcafacil-openapi.json](./public/orcafacil-openapi.json).
+
+O cálculo compartilhado pela calculadora e pela API fica em
+`src/lib/orcamento-calculation.ts`. A API não interpreta texto livre: o
+assistente deve converter o pedido do cliente para os códigos e campos do
+contrato. A descrição de cada material e sua tarifa devem ser obtidas do
+catálogo, não memorizadas no prompt ou recalculadas pelo modelo.
+
+### Fluxo esperado do assistente
+
+1. Entender o pedido em linguagem natural e consultar o catálogo quando
+   necessário.
+2. Identificar quantidade, tamanho, unidade, material, impressão e acabamentos.
+   Para produtos especiais, identificar o código do produto e a quantidade.
+3. Perguntar ao cliente pelos dados ou escolhas que faltarem; não assumir opções
+   que alterem o preço.
+4. Enviar os itens para `POST /api/orcafacil/quote` conforme o OpenAPI.
+5. Se a API responder com erro, explicar o problema e pedir correção. Nunca
+   inventar um preço nem apresentar um orçamento não calculado pela API.
+6. Se `ok` for `true`, apresentar os itens, valores, mínimos aplicados e total
+   retornados. A resposta é uma estimativa segundo as regras e preços atuais.
+
+### Próximos passos antes de disponibilizar
+
+1. Fazer a revisão de segurança da API e confirmar limites/proteções adequados
+   para o ambiente de hospedagem.
+2. Publicar a versão do site e confirmar que o catálogo, a cotação e o arquivo
+   OpenAPI estão acessíveis no domínio de produção.
+3. Escolher a plataforma de IA. Cada plataforma precisa ser configurada
+   separadamente para usar o contrato OpenAPI; a publicação do site, sitemap ou
+   catálogo não faz com que todas as IAs chamem a API automaticamente.
+4. Registrar as operações de catálogo e cotação como ferramentas/ações nessa
+   plataforma, usando o domínio de produção como servidor.
+5. Testar pedidos completos, dados ausentes, combinações inválidas, produtos
+   especiais e pedidos com vários itens. Confirmar que o assistente repassa os
+   valores devolvidos pela API sem alterá-los.
+6. Após mudanças de preço ou regra, validar o build e os testes, publicar a
+   atualização e repetir os testes de integração.
+
+As páginas e os dados públicos podem ajudar buscadores e algumas IAs a
+encontrarem os serviços, mas uma busca online, por si só, não configura uma
+ferramenta de orçamento. Para o assistente efetivamente cotar durante a
+conversa, a plataforma escolhida deve permitir a integração com a API.
+
 ## Impressão UV no Orça Fácil
 
 Na calculadora e no chat, peças com área individual de até 560 cm²
