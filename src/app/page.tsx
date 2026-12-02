@@ -257,8 +257,8 @@ export default function HomePage() {
                 <div className="absolute inset-0 rounded-2xl bg-[linear-gradient(145deg,rgba(255,255,255,0.04),rgba(255,255,255,0.005))]" />
                 <div className="relative z-10 flex h-full flex-col justify-center lg:justify-between">
                   <div>
-                    <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#d8e8ff]">Fale Conosco</p>
-                    <h2 className="mt-3 font-heading text-xl font-bold tracking-tight text-white sm:text-2xl">Atendimento rápido e direto</h2>
+                    <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#d8e8ff]">Procurando impressão rápida e com qualidade?</p>
+                    <h2 className="mt-3 font-heading text-xl font-normal tracking-tight text-white sm:text-l">Fale direto com nossa equipe de atendimento, tire dúvidas sobre materiais e agilize seu pedido.</h2>
                   </div>
 
                   <div className="mt-5 grid grid-cols-[repeat(auto-fit,minmax(min(100%,10.5rem),1fr))] gap-2 lg:mt-3 lg:[&>button]:py-2 [.a11y-font-large_&]:grid-cols-1">
