@@ -106,7 +106,7 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-30 border-b border-white/10 bg-[#071f3c] text-white">
-      <div className="mx-auto w-full max-w-7xl px-4 py-3 sm:px-6 lg:px-10">
+      <div className="mx-auto w-full max-w-7xl px-4 py-3 sm:px-6 lg:max-w-[93vw] lg:px-10">
         <div className="flex items-center justify-between gap-3 lg:gap-6">
           <Link href="/" className="flex items-center" onClick={(event) => handleSectionNavigation("inicio", event)}>
             {!logoError ? (

@@ -175,7 +175,7 @@ export default function HomePage() {
       <SiteHeader />
 
       <main className="flex flex-1 flex-col">
-        <section id="inicio" className="mx-auto w-full max-w-7xl scroll-mt-28 px-3 pt-2 pb-7 sm:px-6 sm:pt-4 sm:pb-9 lg:px-10 lg:pt-6 lg:pb-16">
+        <section id="inicio" className="mx-auto w-full max-w-7xl scroll-mt-28 px-3 pt-2 pb-7 sm:px-6 sm:pt-4 sm:pb-9 lg:max-w-[93vw] lg:px-10 lg:pt-6 lg:pb-16">
           <div className="hero-panel relative isolate overflow-hidden rounded-2xl px-4 py-4 text-white sm:rounded-2xl sm:px-8 sm:py-8 lg:min-h-160 lg:px-12 lg:py-10">
             <Image
               src="/img/banner1.jpg"
@@ -314,7 +314,7 @@ export default function HomePage() {
 
         <ServicesProductsCarousel items={mostRequested} imageMap={productImageMap} />
 
-        <section className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-10 lg:py-8">
+        <section className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:max-w-[93vw] lg:px-10 lg:py-8">
           <div className="section-card rounded-2xl p-6 sm:p-8 lg:p-10">
             <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
               <div className="max-w-2xl">
@@ -345,7 +345,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="mx-auto w-full max-w-7xl px-4 py-4 sm:px-6 lg:px-10 lg:py-6">
+        <section className="mx-auto w-full max-w-7xl px-4 py-4 sm:px-6 lg:max-w-[93vw] lg:px-10 lg:py-6">
           <details className="group section-card rounded-2xl p-6 sm:p-8 lg:p-10">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-5 [&::-webkit-details-marker]:hidden">
               <span className="eyebrow">Serviços mais buscados</span>
@@ -377,7 +377,7 @@ export default function HomePage() {
           </details>
         </section>
 
-        <section id="servicos" className="mx-auto w-full max-w-7xl scroll-mt-28 px-4 py-8 sm:px-6 lg:px-10 lg:py-10">
+        <section id="servicos" className="mx-auto w-full max-w-7xl scroll-mt-28 px-4 py-8 sm:px-6 lg:max-w-[93vw] lg:px-10 lg:py-10">
           <div className="grid gap-6 lg:grid-cols-2">
             {services.map((service) => (
               <article
@@ -418,7 +418,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="mx-auto w-full max-w-7xl scroll-mt-28 px-4 py-8 sm:px-6 lg:px-10 lg:py-10">
+        <section className="mx-auto w-full max-w-7xl scroll-mt-28 px-4 py-8 sm:px-6 lg:max-w-[93vw] lg:px-10 lg:py-10">
           <details className="group section-card rounded-2xl p-6 sm:p-8">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-5 [&::-webkit-details-marker]:hidden">
               <span className="eyebrow">Serviços por especialidade</span>
@@ -478,7 +478,7 @@ export default function HomePage() {
           </details>
         </section>
 
-        <section className="mx-auto w-full max-w-7xl scroll-mt-28 px-4 py-8 sm:px-6 lg:px-10 lg:py-10">
+        <section className="mx-auto w-full max-w-7xl scroll-mt-28 px-4 py-8 sm:px-6 lg:max-w-[93vw] lg:px-10 lg:py-10">
           <div>
             <article className="reveal-up reveal-delay-1 relative isolate overflow-hidden rounded-2xl border border-white/18 p-5 text-white shadow-[0_24px_50px_rgba(4,16,34,0.35)] backdrop-blur-2xl sm:p-6">
               <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(11,23,40,0.78),rgba(12,28,50,0.62)),url('/img/Empresas.png')] bg-cover bg-center" />
@@ -527,7 +527,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section id="projetos" className="mx-auto w-full max-w-7xl scroll-mt-28 px-4 py-8 sm:px-6 lg:px-10 lg:py-10">
+        <section id="projetos" className="mx-auto w-full max-w-7xl scroll-mt-28 px-4 py-8 sm:px-6 lg:max-w-[93vw] lg:px-10 lg:py-10">
           <div className="section-card rounded-2xl p-8 lg:p-10">
             <div className="max-w-3xl">
               <span className="eyebrow">Processos de impressão!</span>
@@ -627,8 +627,8 @@ export default function HomePage() {
 
 
 
-        <section id="quem-somos" className="mx-auto w-full max-w-7xl scroll-mt-28 px-4 py-8 sm:px-6 lg:px-10 lg:py-10">
-          <div className="max-w-6xl rounded-2xl border border-[#cfe0fb] bg-[linear-gradient(135deg,rgba(255,255,255,0.96),rgba(242,248,255,0.9))] p-6 text-base leading-7 text-[#234a74] sm:p-8 lg:p-10">
+        <section id="quem-somos" className="mx-auto w-full max-w-7xl scroll-mt-28 px-4 py-8 sm:px-6 lg:max-w-[93vw] lg:px-10 lg:py-10">
+          <div className="w-full rounded-2xl border border-[#cfe0fb] bg-[linear-gradient(135deg,rgba(255,255,255,0.96),rgba(242,248,255,0.9))] p-6 text-base leading-7 text-[#234a74] sm:p-8 lg:p-10">
             <div className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr] lg:items-start">
               <div>
                 <span className="eyebrow">Quem somos</span>
@@ -681,7 +681,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:px-10 lg:py-10">
+        <section className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 lg:max-w-[93vw] lg:px-10 lg:py-10">
           <div className="space-y-8">
             <section id="perguntas-frequentes" className="scroll-mt-28">
               <div className="section-card rounded-2xl p-6 sm:p-8">

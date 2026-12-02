@@ -7,8 +7,8 @@ export function SiteFooter() {
   const cityLine = `${site.address.district} - ${site.address.city} - ${site.address.region}`;
 
   return (
-    <footer className="mt-16 text-[#dbebff] sm:mt-20">
-      <div className="mx-auto w-full max-w-7xl px-3 sm:px-6 lg:px-10">
+    <footer className="mt-16 pb-8 text-[#dbebff] sm:mt-20 sm:pb-10">
+      <div className="mx-auto w-full max-w-7xl px-3 sm:px-6 lg:max-w-[93vw] lg:px-10">
         <div className="relative overflow-hidden rounded-t-[2.2rem] rounded-b-[1.8rem] border border-white/12 bg-[#0f386e] shadow-[0_28px_70px_rgba(3,18,43,0.38)]">
           <div className="pointer-events-none absolute -top-20 right-[18%] h-32 w-64 rounded-[50%] bg-[#071a33]" aria-hidden="true" />
 
@@ -111,7 +111,7 @@ export function SiteFooter() {
             </div>
           </div>
 
-          <div className="border-t border-white/14 bg-[#12386c] px-4 py-4 text-xs text-[#b2cfee] sm:px-8 sm:text-sm">
+          <div className="border-t border-white/14 bg-[#12386c] px-4 pt-4 pb-6 text-xs text-[#b2cfee] sm:px-8 sm:pt-5 sm:pb-7 sm:text-sm">
             <p>© {new Date().getFullYear()} {site.name}. Todos os direitos reservados.</p>
           </div>
         </div>

@@ -4,14 +4,14 @@ import { useEffect, useState } from "react";
 
 const notices = [
   {
-    title: "Férias coletivas",
+    title: "Férias coletivas!",
     description:
-      "Estaremos em férias coletivas: \n18 de dezembro de 2026 a \n14 de janeiro de 2027.",
+      "Estaremos em férias coletivas: \n18 de dezembro de 2026 \nretornaremos 14 de janeiro de 2027.",
   },
   {
-    title: "Sábados fechado!",
+    title: "Sábados fechados!",
     description:
-      "Atendimento segunda a sexta, \ndas 9h às 18h.",
+      "Aderindo a nova escala 5x2 não estamos mais trabalhando aos sábados",
   },
 ];
 
@@ -82,10 +82,10 @@ export function RotatingSiteNotice() {
                 key={noticeIndex === index ? "active" : "inactive"}
                 className={noticeIndex === index ? "notice-slide" : undefined}
               >
-                <h3 className="mt-1 font-heading text-base font-bold text-white">
+                <h3 className="mt-1 whitespace-pre-line font-heading text-base font-bold text-white">
                   {item.title}
                 </h3>
-                <p className="mt-1 whitespace-pre-line text-sm leading-6 text-[#e7f0fb]">
+                <p className="mt-3 whitespace-pre-line text-sm leading-6 text-[#e7f0fb]">
                   {item.description}
                 </p>
               </div>

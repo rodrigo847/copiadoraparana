@@ -46,7 +46,7 @@ export function ServicesProductsCarousel({ items, imageMap }: ServicesProductsCa
   };
 
   return (
-    <section id="servicos" className="mx-auto w-full max-w-7xl scroll-mt-28 px-4 py-8 sm:px-6 lg:px-10 lg:py-10">
+    <section id="servicos" className="mx-auto w-full max-w-7xl scroll-mt-28 px-4 py-8 sm:px-6 lg:max-w-[93vw] lg:px-10 lg:py-10">
       <div className="mb-5">
         <h2 className="font-heading text-3xl font-bold uppercase tracking-tight text-white sm:text-4xl">Serviços e Produtos</h2>
         <div className="mt-3 flex items-center justify-center gap-2 sm:hidden">
@@ -87,7 +87,7 @@ export function ServicesProductsCarousel({ items, imageMap }: ServicesProductsCa
               <article
               key={item.title}
               data-carousel-card
-              className={`reveal-up min-w-[calc(100%-1rem)] snap-start overflow-hidden rounded-none border border-[#b6d3fb] bg-white/90 transition duration-300 hover:border-[#7eb2f3] sm:min-w-[calc(50%-0.75rem)] lg:min-w-[calc(33.333%-0.85rem)] xl:min-w-[calc(20%-0.82rem)] ${
+              className={`reveal-up flex min-w-[calc(100%-1rem)] snap-start flex-col overflow-hidden rounded-none border border-[#b6d3fb] bg-white/90 transition duration-300 hover:border-[#7eb2f3] sm:min-w-[calc(50%-0.75rem)] lg:min-w-[calc(33.333%-0.85rem)] xl:min-w-[calc(20%-0.82rem)] ${
                 index % 4 === 0
                   ? "reveal-delay-1"
                   : index % 4 === 1
@@ -117,8 +117,8 @@ export function ServicesProductsCarousel({ items, imageMap }: ServicesProductsCa
                   }}
                 />
               </div>
-              <div className="p-5">
-                <h3 className="font-heading text-xl font-bold text-foreground">{item.title}</h3>
+              <div className="flex flex-1 flex-col p-5">
+                <h3 className="min-h-14 font-heading text-xl font-bold leading-7 text-foreground">{item.title}</h3>
                 <p className="mt-2 text-[0.69rem] font-semibold uppercase tracking-[0.16em] text-[#1664cf]">{item.demand}</p>
                 <p className="mt-3 text-sm leading-6 text-muted">{item.description}</p>
               </div>
