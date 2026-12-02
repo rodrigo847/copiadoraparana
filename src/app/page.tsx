@@ -255,23 +255,25 @@ export default function HomePage() {
 
               <div className="relative h-full self-stretch overflow-hidden rounded-2xl border border-white/12 bg-white/3 p-5 sm:rounded-2xl sm:p-9 lg:p-4 backdrop-blur-2xl shadow-[0_20px_60px_rgba(2,10,22,0.25)]">
                 <div className="absolute inset-0 rounded-2xl bg-[linear-gradient(145deg,rgba(255,255,255,0.04),rgba(255,255,255,0.005))]" />
-                <div className="relative z-10 flex h-full flex-col justify-center">
-                  <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#d8e8ff]">Fale Conosco</p>
-                  <h2 className="mt-3 font-heading text-xl font-bold tracking-tight text-white sm:text-2xl">Atendimento rápido e direto</h2>
+                <div className="relative z-10 flex h-full flex-col justify-center lg:justify-between">
+                  <div>
+                    <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[#d8e8ff]">Fale Conosco</p>
+                    <h2 className="mt-3 font-heading text-xl font-bold tracking-tight text-white sm:text-2xl">Atendimento rápido e direto</h2>
+                  </div>
 
-                  <div className="mt-5 space-y-3 lg:mt-3 lg:space-y-2 lg:[&>button]:py-2">
+                  <div className="mt-5 grid grid-cols-[repeat(auto-fit,minmax(min(100%,10.5rem),1fr))] gap-2 lg:mt-3 lg:[&>button]:py-2 [.a11y-font-large_&]:grid-cols-1">
                     <CopyWhatsappCard whatsappDisplay={site.whatsappDisplay} />
 
                     <a
                       href={site.phoneHref}
-                      className="flex items-center gap-3 rounded-2xl border border-white/12 bg-white/8 px-3 py-3 transition hover:border-[#78a9e2] hover:bg-white/12 lg:py-2"
+                      aria-label={`Ligar para ${site.phoneDisplay}`}
+                      className="flex min-w-0 items-center justify-center gap-2 rounded-2xl border border-white/12 bg-white/8 px-2 py-3 transition hover:border-[#78a9e2] hover:bg-white/12 lg:py-2"
                     >
-                      <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/12 text-[#cce1ff]">
+                      <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/12 text-[#cce1ff]">
                         <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" /></svg>
                       </span>
-                      <span>
-                        <span className="block text-xs uppercase tracking-[0.12em] text-[#b6d0ef]">Telefone</span>
-                        <span className="block font-heading text-xl font-bold text-white">{site.phoneDisplay}</span>
+                      <span className="min-w-0">
+                        <span className="block font-heading text-sm font-bold text-white">{site.phoneDisplay}</span>
                       </span>
                     </a>
                   </div>

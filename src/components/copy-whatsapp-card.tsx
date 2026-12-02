@@ -25,17 +25,16 @@ export function CopyWhatsappCard({ whatsappDisplay }: CopyWhatsappCardProps) {
     <button
       type="button"
       onClick={handleCopy}
-      className="flex w-full items-center gap-3 rounded-2xl border border-[#4f7eb5] bg-[linear-gradient(180deg,rgba(31,132,255,0.24),rgba(16,83,166,0.18))] px-3 py-3 text-left transition hover:border-[#86b8f5] hover:bg-[linear-gradient(180deg,rgba(31,132,255,0.32),rgba(16,83,166,0.24))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#86b8f5]"
+      className="flex w-full min-w-0 items-center justify-center gap-2 rounded-2xl border border-[#4f7eb5] bg-[linear-gradient(180deg,rgba(31,132,255,0.24),rgba(16,83,166,0.18))] px-2 py-3 text-left transition hover:border-[#86b8f5] hover:bg-[linear-gradient(180deg,rgba(31,132,255,0.32),rgba(16,83,166,0.24))] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#86b8f5]"
       aria-label={`Copiar número do WhatsApp ${whatsappDisplay}`}
-      title={copied ? "Número copiado" : "Clique para copiar o número"}
+      title={copied ? "Número copiado" : undefined}
     >
-      <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/14 text-[#d9ebff]">
+      <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white/14 text-[#d9ebff]">
         <Image src="/img/Whats.png" alt="" width={20} height={20} aria-hidden="true" className="h-5 w-5 object-contain" />
       </span>
-      <span>
-        <span className="block text-xs uppercase tracking-[0.12em] text-[#c9e2ff]">WhatsApp</span>
-        <span className="block font-heading text-xl font-bold text-white">{whatsappDisplay}</span>
-        <span className="mt-1 block text-xs font-semibold text-[#d8ecff]">{copied ? "Número copiado" : "Clique para copiar o número"}</span>
+      <span className="min-w-0">
+        <span className="block font-heading text-sm font-bold text-white">{whatsappDisplay}</span>
+        {copied && <span className="mt-1 block text-xs font-semibold text-[#d8ecff]">Número copiado</span>}
       </span>
     </button>
   );
