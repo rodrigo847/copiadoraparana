@@ -11,7 +11,7 @@ const notices = [
   {
     title: "Sábados fechados!",
     description:
-      "Aderindo a nova escala 5x2 \nnão estamos mais \ntrabalhando aos sábados",
+      "Aderindo a nova escala 5x2, \nnão estamos mais \ntrabalhando aos sábados",
   },
 ];
 
