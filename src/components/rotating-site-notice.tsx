@@ -6,7 +6,7 @@ const notices = [
   {
     title: "Férias coletivas!",
     description:
-      "Estaremos em férias coletivas: \n18 de dezembro de 2026 \nretornaremos 14 de janeiro de 2027.",
+      "Estaremos em férias coletivas: \n18 de dezembro de 2026 \nretornaremos 13 de janeiro de 2027.",
   },
   {
     title: "Sábados fechados!",

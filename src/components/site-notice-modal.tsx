@@ -78,7 +78,7 @@ export function SiteNoticeModal({ enabled = false }: SiteNoticeModalProps) {
         </div>
         <div className="rounded-2xl border border-[#c9def7] bg-[#f0f6ff] p-4 text-center">
           <p className="font-semibold text-[#0c2e5e]">
-            Desejamos a você e sua família Boas Festas e Um 2027 próspero
+            Desejamos a você e sua família Boas Festas e Um próspero 2027
           </p>
         </div>
         <button
