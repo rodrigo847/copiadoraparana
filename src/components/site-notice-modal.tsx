@@ -63,27 +63,24 @@ export function SiteNoticeModal({ enabled = false }: SiteNoticeModalProps) {
           id="site-notice-title"
           className="mt-3 font-heading text-3xl font-bold tracking-tight text-white"
         >
-          Novo horário de atendimento
+          AVISO FÉRIAS COLETIVAS
         </h2>
       </div>
       <div className="space-y-5 p-6 sm:p-8">
         <div id="site-notice-description" className="space-y-3 text-base leading-7">
           <p>
-            A partir de <strong>25 de Outubro de 2026</strong>, não abriremos mais
-            aos <strong>sábados</strong>.
+            A partir de <strong>17 de Dezembro de 2026</strong> e retorno em{" "}
+            <strong>13 de Janeiro de 2027</strong>.
           </p>
           <p>
-            A mudança ocorre devido à adoção da escala de trabalho{" "}
-            <strong>5x2</strong>.
+            Nosso pessoal está de férias coletivas para recuperar as energias e iremos aproveitar esse período para fazer algumas reformas e manutenções para um melhor atendimento em nosso retorno em 2027.
           </p>
         </div>
         <div className="rounded-2xl border border-[#c9def7] bg-[#f0f6ff] p-4 text-center">
-          <p className="font-semibold text-[#0c2e5e]">Segunda a sexta-feira</p>
-          <p className="mt-1 text-2xl font-bold text-[#0c57d0]">9h às 18h</p>
+          <p className="font-semibold text-[#0c2e5e]">
+            Desejamos a você e sua família Boas Festas e Um 2027 próspero
+          </p>
         </div>
-        <p className="text-center text-sm text-[#3f526b]">
-          Agradecemos a compreensão!
-        </p>
         <button
           type="button"
           onClick={() => setIsOpen(false)}

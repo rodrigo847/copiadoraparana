@@ -77,7 +77,7 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const siteNoticeEnabled = false;
+  const siteNoticeEnabled = true;
 
   return (
     <html
